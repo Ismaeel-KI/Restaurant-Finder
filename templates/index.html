@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Restaurants - Restaurant Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        h1 {
+            color: #1e293b;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: -0.025em;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .search-section {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .search-header {
+            margin-bottom: 16px;
+        }
+
+        .search-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 4px;
+        }
+
+        .search-description {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .search-group {
+            flex: 1;
+        }
+
+        .search-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #374151;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .search-btn {
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+            height: fit-content;
+        }
+
+        .search-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .search-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .results-section {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        .results-header {
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .results-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .results-count {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #374151;
+            padding: 12px 24px;
+            text-align: left;
+            font-weight: 500;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        td {
+            padding: 16px 24px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: background-color 0.15s ease;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+
+        tbody tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .restaurant-name {
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .restaurant-location {
+            color: #64748b;
+        }
+
+        .cuisine-tag {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rating-number {
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .rating-scale {
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        .status-message {
+            text-align: center;
+            padding: 48px 24px;
+            color: #6b7280;
+        }
+
+        .status-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: #9ca3af;
+        }
+
+        .status-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: #374151;
+        }
+
+        .status-description {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #e5e7eb;
+            border-top: 2px solid #2563eb;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .add-btn:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .add-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+
+        .add-btn:active {
+            transform: translateY(0);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+            height: fit-content;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .add-btn:hover::before {
+            left: 100%;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-icon {
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .button-group {
+                margin-top: 12px;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn {
+                font-size: 14px;
+                padding: 10px 16px;
+            }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .page-subtitle {
+                font-size: 14px;
+            }
+
+            .search-section {
+                padding: 16px;
+            }
+
+            .search-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-btn {
+                margin-top: 8px;
+            }
+
+            .results-header {
+                padding: 12px 16px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+
+            th, td {
+                padding: 12px 16px;
+                font-size: 13px;
+            }
+
+            th {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 0;
+            }
+
+            /* Hide ID column on mobile */
+            th:first-child,
+            td:first-child {
+                display: none;
+            }
+
+            th, td {
+                padding: 10px 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 20px;
+            }
+
+            .search-input {
+                font-size: 14px;
+            }
+
+            .search-btn {
+                font-size: 14px;
+                padding: 10px 16px;
+            }
+
+            .cuisine-tag {
+                font-size: 11px;
+                padding: 3px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Restaurant Directory</h1>
+            <p class="page-subtitle">Search and discover restaurants in your area</p>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-header">
+                <h2 class="search-title">Search Restaurants</h2>
+                <p class="search-description">Enter a location to find restaurants in that area</p>
+            </div>
+            
+            <form id="searchForm" class="search-form">
+                <div class="search-group">
+                    <label for="locationInput" class="search-label">Location</label>
+                    <input 
+                        type="text" 
+                        id="locationInput" 
+                        class="search-input" 
+                        placeholder="Enter city, state, or zip code" 
+                        required
+                    >
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="btn search-btn" id="searchBtn">
+                        <span class="btn-icon">🔍</span>
+                        Search
+                    </button>
+                    <button type="button" class="btn add-btn" id="addBtn">
+                        <span class="btn-icon">✨</span>
+                        Add New Restaurant
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section">
+            <div class="results-header">
+                <h3 class="results-title">Search Results</h3>
+                <span class="results-count" id="resultsCount">5 restaurants found</span>
+            </div>
+            
+            <div id="resultsContent">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Restaurant</th>
+                                <th>Location</th>
+                                <th>Cuisine</th>
+                                <th>Rating</th>
+                                <th>Map</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTable">
+                            <!-- Sample/placeholder data -->
+                            {% for restaurant in restaurants %}
+                            <tr>
+                                <td>{{  restaurant.id  }}</td>
+                                <td>
+                                    <div class="restaurant-name">{{  restaurant.name  }}</div>
+                                </td>
+                                <td>
+                                    <div class="restaurant-location">{{  restaurant.location  }}</div>
+                                </td>
+                                <td>
+                                    <span class="cuisine-tag">{{  restaurant.cuisine  }}</span>
+                                </td>
+                                <td>
+                                    <div class="rating">
+                                        <span class="rating-number">{{  restaurant.rating  }}</span>
+                                        <span class="rating-scale">/ 5.0</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="https://www.google.com/maps/search/?api=1&query={{ restaurant.location | urlencode }}" 
+                                    target="_blank">Map-Link</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        document.getElementById("addBtn").addEventListener("click", function() {
+            window.location.href = "/add";  // Redirect to your add restaurant page
+        });
+
+        document.getElementById('searchForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const location = document.getElementById('locationInput').value.trim();
+            if (!location) return;
+
+            // Show loading state
+            showLoading();
+            
+            const searchBtn = document.getElementById('searchBtn');
+            const originalText = searchBtn.innerHTML;
+            searchBtn.innerHTML = '<span class="loading-spinner"></span>Searching...';
+            searchBtn.disabled = true;
+
+            try {
+                // Replace with your FastAPI endpoint
+                const response = await fetch(`/restaurants/search?location=${encodeURIComponent(location)}`);
+                
+                if (response.ok) {
+                    const restaurants = await response.json();
+                    displayResults(restaurants, location);
+                } else {
+                    throw new Error('Search request failed');
+                }
+            } catch (error) {
+                showError('Unable to complete search. Please check your connection and try again.');
+            } finally {
+                // Remove loading state
+                searchBtn.innerHTML = originalText;
+                searchBtn.disabled = false;
+            }
+        });
+
+        function showLoading() {
+            const resultsContent = document.getElementById('resultsContent');
+            const resultsCount = document.getElementById('resultsCount');
+            
+            resultsCount.textContent = 'Searching...';
+            resultsContent.innerHTML = `
+                <div class="status-message">
+                    <div class="loading-spinner" style="width: 24px; height: 24px;"></div>
+                    <div class="status-title">Searching restaurants...</div>
+                    <div class="status-description">Please wait while we find restaurants in your area</div>
+                </div>
+            `;
+        }
+
+        function displayResults(restaurants, location) {
+            const resultsContent = document.getElementById('resultsContent');
+            const resultsCount = document.getElementById('resultsCount');
+            
+            if (restaurants.length === 0) {
+                showNoResults(location);
+                return;
+            }
+
+            resultsCount.textContent = `${restaurants.length} restaurant${restaurants.length !== 1 ? 's' : ''} found`;
+
+            const tableHTML = `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Restaurant</th>
+                                <th>Location</th>
+                                <th>Cuisine</th>
+                                <th>Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${restaurants.map(restaurant => `
+                                <tr>
+                                    <td>${String(restaurant.id).padStart(3, '0')}</td>
+                                    <td>
+                                        <div class="restaurant-name">${escapeHtml(restaurant.name)}</div>
+                                    </td>
+                                    <td>
+                                        <div class="restaurant-location">${escapeHtml(restaurant.location)}</div>
+                                    </td>
+                                    <td>
+                                        <span class="cuisine-tag">${escapeHtml(restaurant.cuisine)}</span>
+                                    </td>
+                                    <td>
+                                        <div class="rating">
+                                            <span class="rating-number">${restaurant.rating.toFixed(1)}</span>
+                                            <span class="rating-scale">/ 5.0</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            resultsContent.innerHTML = tableHTML;
+        }
+
+        function showNoResults(location) {
+            const resultsContent = document.getElementById('resultsContent');
+            const resultsCount = document.getElementById('resultsCount');
+
+            resultsCount.textContent = 'No restaurants found';
+            resultsContent.innerHTML = `
+                <div class="status-message">
+                    <div class="status-icon">🍽️</div>
+                    <div class="status-title">No restaurants found</div>
+                    <div class="status-description">
+                        We couldn’t find any restaurants in <strong>${escapeHtml(location)}</strong>. 
+                        Try searching another area.
+                    </div>
+                </div>
+            `;
+        }
+
+            function showError(message) {
+                const resultsContent = document.getElementById('resultsContent');
+                const resultsCount = document.getElementById('resultsCount');
+
+                resultsCount.textContent = 'Error';
+                resultsContent.innerHTML = `
+                    <div class="status-message">
+                        <div class="status-icon">⚠️</div>
+                        <div class="status-title">Something went wrong</div>
+                        <div class="status-description">${escapeHtml(message)}</div>
+                    </div>
+                `;
+            }
+
+            // Utility: prevent XSS
+            function escapeHtml(str) {
+                return str
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+    </script>
+    </body> 
+</html>

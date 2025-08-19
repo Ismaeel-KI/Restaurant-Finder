@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Restaurant - Restaurant Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+            padding: 48px;
+            max-width: 520px;
+            width: 100%;
+        }
+
+        .header {
+            margin-bottom: 32px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 24px;
+        }
+
+        h1 {
+            color: #1e293b;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: -0.025em;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .form-container {
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            color: #374151;
+            font-weight: 500;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+            background: #ffffff;
+            color: #374151;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        input[type="text"]::placeholder,
+        input[type="number"]::placeholder {
+            color: #9ca3af;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;  /* Firefox */
+            -webkit-appearance: none;     /* Chrome, Safari, Edge */
+            appearance: none;             /* Standard property */
+        }
+
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .field-note {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .submit-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .submit-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .alert-success {
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .form-actions {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 24px;
+            margin-top: 32px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .container {
+                padding: 32px 24px;
+                margin: 10px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            input[type="text"],
+            input[type="number"] {
+                padding: 10px 12px;
+                font-size: 14px;
+            }
+
+            .submit-btn {
+                padding: 10px 20px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 24px 16px;
+            }
+        }
+
+        /* Professional loading state */
+        .loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 16px;
+            height: 16px;
+            margin: -8px 0 0 -8px;
+            border: 2px solid #ffffff;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Add Restaurant</h1>
+            <p class="subtitle">Add a new restaurant to the management system</p>
+        </div>
+
+        <div id="successAlert" class="alert alert-success">
+            Restaurant has been successfully added to the system.
+        </div>
+
+        <div id="errorAlert" class="alert alert-error">
+            Please correct the errors below and try again.
+        </div>
+
+        <div class="form-container">
+            <form action="/add" method="post" id="restaurantForm">
+                <div class="form-group">
+                    <label for="name">Restaurant Name <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" placeholder="Enter restaurant name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location <span class="required">*</span></label>
+                    <input type="text" id="location" name="location" placeholder="City, State" required>
+                    <div class="field-note">Enter the primary location or address</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cuisine">Cuisine Type <span class="required">*</span></label>
+                    <input type="text" id="cuisine" name="cuisine" placeholder="e.g., Italian, Asian, American" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="map-link">Map Link <span class="required">*</span></label>
+                    <input type="text" id="map-link" name="map-link" placeholder="google map link" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="rating">Rating <span class="required">*</span></label>
+                    <input type="number" id="rating" name="rating" min="1" max="5" step="0.1" placeholder="1.0 - 5.0" required>
+                    <div class="field-note">Rating scale: 1.0 (poor) to 5.0 (excellent)</div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        Add Restaurant
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('restaurantForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = {
+                name: formData.get('name').trim(),
+                location: formData.get('location').trim(),
+                cuisine: formData.get('cuisine').trim(),
+                rating: parseFloat(formData.get('rating')),
+                map_link: formData.get('map-link').trim()
+            };
+
+            // Validate rating
+            if (data.rating < 1 || data.rating > 5) {
+                showAlert('error', 'Rating must be between 1.0 and 5.0');
+                return;
+            }
+
+            // Show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            try {
+                // Replace with your FastAPI endpoint
+                const response = await fetch('/restaurants', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    showAlert('success', 'Restaurant has been successfully added to the system.');
+                    e.target.reset();
+                } else {
+                    const errorData = await response.json().catch(() => ({}));
+                    throw new Error(errorData.detail || 'Failed to add restaurant');
+                }
+            } catch (error) {
+                showAlert('error', error.message || 'An error occurred while adding the restaurant. Please try again.');
+            } finally {
+                // Remove loading state
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+            }
+        });
+
+        function showAlert(type, message) {
+            const successAlert = document.getElementById('successAlert');
+            const errorAlert = document.getElementById('errorAlert');
+            
+            // Hide both alerts first
+            successAlert.style.display = 'none';
+            errorAlert.style.display = 'none';
+            
+            if (type === 'success') {
+                successAlert.textContent = message;
+                successAlert.style.display = 'block';
+                
+                // Auto-hide success message
+                setTimeout(() => {
+                    successAlert.style.display = 'none';
+                }, 5000);
+            } else {
+                errorAlert.textContent = message;
+                errorAlert.style.display = 'block';
+                
+                // Auto-hide error message
+                setTimeout(() => {
+                    errorAlert.style.display = 'none';
+                }, 8000);
+            }
+        }
+
+        // Real-time validation
+        document.getElementById('rating').addEventListener('input', function(e) {
+            const value = parseFloat(e.target.value);
+            if (value && (value < 1 || value > 5)) {
+                e.target.setCustomValidity('Rating must be between 1.0 and 5.0');
+            } else {
+                e.target.setCustomValidity('');
+            }
+        });
+    </script>
+</body>
+</html>
